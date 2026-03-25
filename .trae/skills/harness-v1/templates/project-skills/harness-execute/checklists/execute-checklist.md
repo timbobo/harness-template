@@ -1,0 +1,5 @@
+- Read the active plan before editing anything.
+- Keep implementation aligned with documented boundaries.
+- Update impacted docs when repository truth changes.
+- Record meaningful deviations inside the plan.
+- Prepare the work for an independent verify pass.

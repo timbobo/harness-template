@@ -1,0 +1,7 @@
+- Read `AGENTS.md` before planning.
+- Read `docs/index.md` and relevant source-of-truth docs.
+- Define goal and non-goals explicitly.
+- Identify affected areas and architecture touchpoints.
+- Include a concrete verification strategy.
+- Include required documentation updates.
+- State risks, unknowns, and exit criteria.

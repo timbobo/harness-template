@@ -1,0 +1,5 @@
+- Read the active plan and its exit criteria.
+- Check implementation evidence instead of trusting claims.
+- Check build, tests, or equivalent verification signals.
+- Check documentation synchronization explicitly.
+- State final verdict and next action clearly.

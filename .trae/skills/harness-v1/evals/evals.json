@@ -1,0 +1,23 @@
+{
+  "skill_name": "harness-v1",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "给一个新的 Next.js SaaS 项目安装 Harness V1。项目名是 Acme CRM，目标是做销售团队的 CRM Web 应用，栈偏好是 Next.js、PostgreSQL、Prisma。仓库当前几乎是空的。",
+      "expected_output": "创建 docs-first harness 结构、简短 AGENTS.md、ARCHITECTURE.md，以及四个项目本地 harness 子 skill。",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "我要开始一个新的 Python CLI 工具仓库，名字叫 release-helper，用来管理版本发布说明。请初始化完整的 Harness V1 结构，并让计划、验证、反思都以 docs 为记录系统。",
+      "expected_output": "为 CLI 项目初始化 docs-first 结构，包含 docs/exec-plans、product-specs、design-docs 和本地 harness 子 skill。",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "帮我给一个新的 FastAPI 后端服务初始化 harness。项目目标是做内部任务调度 API，栈是 FastAPI、PostgreSQL、Redis。请生成 AGENTS.md、ARCHITECTURE.md、docs 和 harness-plan / execute / verify / reflection。",
+      "expected_output": "为后端服务生成一致的 docs-first harness 脚手架，并创建四个项目本地 harness 技能。",
+      "files": []
+    }
+  ]
+}
