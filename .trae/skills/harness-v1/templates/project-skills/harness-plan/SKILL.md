@@ -20,7 +20,8 @@ Create plans for {{PROJECT_NAME}} using the repository itself as the record syst
 2. Read `docs/index.md`.
 3. Read the most relevant docs in `docs/design-docs/`, `docs/product-specs/`, and top-level `docs/*.md`.
 4. Identify the affected architecture areas and knowledge gaps.
-5. Write a structured plan to `docs/exec-plans/active/YYYY-MM-DD-<slug>.md`.
+5. Create or reuse `docs/exec-plans/active/<date>-<req-no>-<slug>/`.
+6. Write a structured plan to `docs/exec-plans/active/<date>-<req-no>-<slug>/plan.md`.
 
 ## Plan requirements
 
@@ -43,5 +44,5 @@ Every plan must include:
 - Treat `docs/` as the source of truth.
 - Keep the plan specific enough to execute, not just discuss.
 - Include docs updates as first-class work.
-- Prefer stable filenames and clear slugs.
+- Prefer one stable `<date>-<req-no>-<slug>` directory per plan set, with simple filenames inside it.
 - If knowledge is missing, record the gap instead of guessing.

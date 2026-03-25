@@ -15,13 +15,30 @@ Create these repository assets:
 
 - `AGENTS.md`
 - `ARCHITECTURE.md`
+- `.editorconfig`
 - `docs/` with indexes, design docs, product specs, references, generated docs, and execution-plan folders
+- `.pre-commit-config.yaml` and `scripts/harness_lint.py` for lightweight lint and pre-commit enforcement
 - `.trae/skills/harness-plan/`
 - `.trae/skills/harness-execute/`
 - `.trae/skills/harness-verify/`
 - `.trae/skills/harness-reflection/`
 
 Use [scaffold-spec.md](./references/scaffold-spec.md) as the source of truth for the target directory tree, required files, and starter content expectations.
+
+Use the starter files in `templates/repository-docs/` as the default base for key root and docs entrypoints such as `README.md`, `AGENTS.md`, `ARCHITECTURE.md`, `docs/index.md`, and other knowledge-map files.
+
+Use the starter files in `templates/repository-lint/` as the default base for:
+
+- `docs/references/arch-rules.json`
+- `scripts/harness_lint.py`
+- `.pre-commit-config.yaml`
+
+Use the starter files in `templates/repository-style/` as the default base for:
+
+- `docs/CODE_STYLE.md`
+- `docs/references/code-style-rules.json`
+- `.editorconfig`
+- stack-specific formatter and style-linter config files that match the detected project stack
 
 Use the template files in `templates/project-skills/` to create the four project-local harness skills, replacing placeholders with project-specific details.
 
@@ -57,7 +74,7 @@ Follow these principles during installation:
 
 1. Treat the repository as the record system.
 2. Keep `AGENTS.md` compact, stable, and map-like.
-3. Put durable plans in `docs/exec-plans/`, not in chat and not in root-level ad hoc folders.
+3. Put durable plans in date-and-request-prefixed directories under `docs/exec-plans/`, not in chat and not in root-level ad hoc folders.
 4. Prefer index files and progressive disclosure over giant instruction files.
 5. Generate project-local skills whose resources live with the skill itself.
 6. Keep starter docs concise but useful enough to anchor future work.
@@ -75,6 +92,7 @@ Follow these principles during installation:
 - Turn the user input into a concise project profile.
 - Infer missing values conservatively.
 - Use that profile to customize generated docs and child skills.
+- Detect the dominant stack and choose the best matching style-tool templates.
 
 ### 3. Create the docs-first scaffold
 
@@ -111,8 +129,8 @@ Ensure:
 
 - `AGENTS.md` points into `docs/index.md` and `ARCHITECTURE.md`
 - `docs/index.md` points to the major knowledge domains
-- `docs/exec-plans/index.md` explains how active and completed plans are organized
-- `docs/PLANS.md` describes plan naming and plan lifecycle
+- `docs/exec-plans/index.md` explains the `<date>-<req-no>-<slug>/plan.md` → `verify.md` → `reflection.md` lifecycle
+- `docs/PLANS.md` describes date-and-request-prefixed directory naming and archive movement
 
 ## Output expectations
 
@@ -129,6 +147,7 @@ The installation is only complete if:
 - `AGENTS.md` is short and navigational
 - `docs/` exists and contains the required index structure
 - `docs/exec-plans/active/` and `docs/exec-plans/completed/` exist
+- exec-plan work is organized by date-and-request-prefixed directories instead of flat files
 - the four project-local harness skills exist
 - the child skill templates reference `docs/` as the record system
 

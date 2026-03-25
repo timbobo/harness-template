@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "project": {
+    "name": "{{PROJECT_NAME}}",
+    "type": "{{PROJECT_TYPE}}",
+    "stack_summary": "{{STACK_SUMMARY}}"
+  },
+  "global": {
+    "max_file_lines": 400,
+    "max_agents_md_lines": 200,
+    "comment_policy": "minimal",
+    "forbid_inline_todo_without_plan": true
+  },
+  "naming": {
+    "plan_pattern": "^\\d{4}-\\d{2}-\\d{2}-[a-z0-9-]+\\.md$",
+    "verify_pattern": "^\\d{4}-\\d{2}-\\d{2}-[a-z0-9-]+-verify\\.md$",
+    "reflection_pattern": "^\\d{4}-\\d{2}-\\d{2}-[a-z0-9-]+-reflection\\.md$",
+    "test_suffixes": ["test", "spec"]
+  },
+  "banned_patterns": [
+    {
+      "id": "no_console_log",
+      "glob": ["**/*.js", "**/*.jsx", "**/*.ts", "**/*.tsx"],
+      "regex": "\\bconsole\\.log\\s*\\(",
+      "message": "正式 Node/TS 代码中不要使用 console.log。",
+      "fixes": [
+        "改用项目统一日志接口或在设计上明确的调试工具。",
+        "如果只是临时调试，请在提交前删除。"
+      ],
+      "docs": ["docs/CODE_STYLE.md", "docs/QUALITY_SCORE.md"]
+    },
+    {
+      "id": "no_print_python",
+      "glob": ["**/*.py"],
+      "regex": "\\bprint\\s*\\(",
+      "message": "正式 Python 代码中不要使用 print。",
+      "fixes": [
+        "改用 logging 或项目统一日志接口。",
+        "如果只是临时调试，请在提交前删除。"
+      ],
+      "docs": ["docs/CODE_STYLE.md", "docs/QUALITY_SCORE.md"]
+    }
+  ],
+  "recommended_tools": {
+    "node": ["prettier", "eslint"],
+    "python": ["ruff"],
+    "go": ["gofmt", "golangci-lint"],
+    "rust": ["cargo fmt", "cargo clippy"],
+    "jvm": ["spotless", "ktlint or checkstyle", "ArchUnit for architecture"],
+    "dotnet": [".editorconfig", "dotnet format"]
+  }
+}

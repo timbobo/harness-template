@@ -1,0 +1,8 @@
+repos:
+  - repo: local
+    hooks:
+      - id: harness-lint
+        name: harness lint
+        entry: python3 scripts/harness_lint.py lint
+        language: system
+        pass_filenames: false

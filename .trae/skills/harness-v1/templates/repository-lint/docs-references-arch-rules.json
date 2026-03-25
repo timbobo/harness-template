@@ -1,0 +1,117 @@
+{
+  "version": 1,
+  "project": {
+    "name": "{{PROJECT_NAME}}",
+    "type": "{{PROJECT_TYPE}}",
+    "stack_summary": "{{STACK_SUMMARY}}"
+  },
+  "options": {
+    "source_roots": ["src", "packages", "apps", "services", "internal", "cmd", "pkg", "crates"],
+    "max_agents_md_lines": 200,
+    "ignore_globs": [
+      "**/node_modules/**",
+      "**/.git/**",
+      "**/dist/**",
+      "**/build/**",
+      "**/.next/**",
+      "**/target/**",
+      "**/__pycache__/**",
+      "**/.venv/**"
+    ]
+  },
+  "modules": [
+    {
+      "name": "docs",
+      "path_globs": ["docs/**"],
+      "tags": {
+        "kind": "docs"
+      }
+    },
+    {
+      "name": "shared",
+      "path_globs": ["src/shared/**", "packages/shared/**"],
+      "import_regexes": ["(^|/|\\\\.)shared($|/|\\\\.)"],
+      "tags": {
+        "kind": "code",
+        "domain": "shared"
+      }
+    },
+    {
+      "name": "layer_types",
+      "path_globs": ["src/**/types/**", "packages/**/types/**"],
+      "import_regexes": ["(^|/|\\\\.)types($|/|\\\\.)"],
+      "tags": {
+        "kind": "code",
+        "layer": "types"
+      }
+    },
+    {
+      "name": "layer_config",
+      "path_globs": ["src/**/config/**", "packages/**/config/**"],
+      "import_regexes": ["(^|/|\\\\.)config($|/|\\\\.)"],
+      "tags": {
+        "kind": "code",
+        "layer": "config"
+      }
+    },
+    {
+      "name": "layer_repo",
+      "path_globs": ["src/**/repo/**", "src/**/db/**", "packages/**/db/**", "packages/**/repo/**"],
+      "import_regexes": ["(^|/|\\\\.)repo($|/|\\\\.)", "(^|/|\\\\.)db($|/|\\\\.)"],
+      "tags": {
+        "kind": "code",
+        "layer": "repo"
+      }
+    },
+    {
+      "name": "layer_service",
+      "path_globs": ["src/**/service/**", "packages/**/service/**"],
+      "import_regexes": ["(^|/|\\\\.)service($|/|\\\\.)"],
+      "tags": {
+        "kind": "code",
+        "layer": "service"
+      }
+    },
+    {
+      "name": "layer_runtime",
+      "path_globs": ["src/**/runtime/**", "packages/**/runtime/**"],
+      "import_regexes": ["(^|/|\\\\.)runtime($|/|\\\\.)"],
+      "tags": {
+        "kind": "code",
+        "layer": "runtime"
+      }
+    },
+    {
+      "name": "layer_ui",
+      "path_globs": ["src/**/ui/**", "packages/**/web/**", "apps/**/web/**", "src/**/frontend/**", "packages/**/frontend/**"],
+      "import_regexes": ["(^|/|\\\\.)ui($|/|\\\\.)", "(^|/|\\\\.)frontend($|/|\\\\.)"],
+      "tags": {
+        "kind": "code",
+        "layer": "ui"
+      }
+    },
+    {
+      "name": "providers",
+      "path_globs": ["src/**/providers/**", "packages/**/providers/**", "src/**/provider/**", "packages/**/provider/**"],
+      "import_regexes": ["(^|/|\\\\.)providers($|/|\\\\.)", "(^|/|\\\\.)provider($|/|\\\\.)"],
+      "tags": {
+        "kind": "code",
+        "role": "provider"
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "ui_must_not_depend_on_repo",
+      "from": { "tag": { "layer": "ui" } },
+      "deny": [{ "tag": { "layer": "repo" } }],
+      "message": "UI 层不得直接依赖 Repo/DB 层；请通过 service/runtime 层或明确的 provider 边界。"
+    },
+    {
+      "id": "repo_must_not_depend_on_ui",
+      "from": { "tag": { "layer": "repo" } },
+      "deny": [{ "tag": { "layer": "ui" } }],
+      "message": "Repo/DB 层不得依赖 UI 层；请将业务逻辑放在 service/runtime 层并向上暴露。"
+    }
+  ]
+}

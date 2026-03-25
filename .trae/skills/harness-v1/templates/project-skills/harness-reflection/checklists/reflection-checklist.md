@@ -1,5 +1,6 @@
-- Read the completed plan and the verify report.
+- Read the active plan directory, including plan and verify files.
 - Focus on reusable lessons, not narration.
 - Identify architecture and documentation gaps explicitly.
 - Capture workflow friction and recurring patterns.
 - Update debt tracking when unresolved issues remain.
+- Move the plan directory's Markdown artifacts into `completed/` after reflection is written.

@@ -1,5 +1,7 @@
 - Read the active plan and its exit criteria.
 - Check implementation evidence instead of trusting claims.
+- Run a focused simplification pass on recently modified code without changing behavior.
 - Check build, tests, or equivalent verification signals.
+- Re-check relevant verification signals after any simplification changes.
 - Check documentation synchronization explicitly.
 - State final verdict and next action clearly.

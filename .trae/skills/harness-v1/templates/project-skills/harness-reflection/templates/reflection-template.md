@@ -1,5 +1,7 @@
 # Reflection: <title>
 
+Plan Directory: `<date>-<req-no>-<slug>`
+
 ## What Changed
 ## What Went Well
 ## What Was Hard

@@ -18,9 +18,11 @@ Convert finished work in {{PROJECT_NAME}} into durable repository improvements.
 
 1. Read `AGENTS.md`.
 2. Read `docs/index.md`.
-3. Read the completed plan and its verification report.
-4. Identify what should be fed back into docs, architecture guidance, or recurring workflow rules.
-5. Write a reflection file to `docs/exec-plans/completed/YYYY-MM-DD-<slug>-reflection.md`.
+3. Read the target plan folder in `docs/exec-plans/active/<date>-<req-no>-<slug>/`.
+4. Read the completed plan and its verification report.
+5. Identify what should be fed back into docs, architecture guidance, or recurring workflow rules.
+6. Write `reflection.md` under `docs/exec-plans/completed/<date>-<req-no>-<slug>/`.
+7. Move `plan.md`, `verify.md`, and any related Markdown artifacts from `docs/exec-plans/active/<date>-<req-no>-<slug>/` into `docs/exec-plans/completed/<date>-<req-no>-<slug>/`, then leave `active/` without stale files for that plan directory.
 
 ## Reflection requirements
 
@@ -42,3 +44,4 @@ Every reflection must include:
 - Prefer improvements to repository guidance over one-off commentary.
 - Update the debt tracker when reflection reveals unresolved debt.
 - Point to the specific docs that should change next.
+- Keep the same `<date>-<req-no>-<slug>` directory identity across active and completed states.

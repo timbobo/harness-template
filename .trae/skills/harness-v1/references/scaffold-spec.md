@@ -9,8 +9,13 @@ This file defines the repository layout that `harness-v1` installs for a new pro
 ├── README.md
 ├── AGENTS.md
 ├── ARCHITECTURE.md
+├── .editorconfig
+├── .pre-commit-config.yaml
+├── scripts/
+│   └── harness_lint.py
 ├── docs/
 │   ├── index.md
+│   ├── CODE_STYLE.md
 │   ├── DESIGN.md
 │   ├── FRONTEND.md
 │   ├── PLANS.md
@@ -36,6 +41,8 @@ This file defines the repository layout that `harness-v1` installs for a new pro
 │   ├── references/
 │   │   ├── index.md
 │   │   └── stack-notes.md
+│   │   └── arch-rules.json
+│   │   └── code-style-rules.json
 │   └── generated/
 │       └── index.md
 └── .trae/
@@ -80,6 +87,20 @@ Keep it as a top-level architecture map. It should point readers into:
 - `docs/RELIABILITY.md`
 - `docs/SECURITY.md`
 
+### .editorconfig
+
+Provide a shared baseline formatting contract across editors and stacks.
+
+### .pre-commit-config.yaml
+
+Provide a lightweight local hook that runs the repository lint command:
+
+- `python3 scripts/harness_lint.py lint`
+
+### scripts/harness_lint.py
+
+Provide a single lint entrypoint that enforces docs-first structure, architecture constraints, and repository-level style policy.
+
 ## docs/ top-level file rules
 
 ### docs/index.md
@@ -90,6 +111,10 @@ This is the knowledge-base homepage. It should:
 - point to the best starting docs
 - mention active planning location
 - explain that the repository is the record system
+
+### docs/CODE_STYLE.md
+
+Describe style principles, enforcement strategy, and the stack-native tooling chosen for the project.
 
 ### docs/DESIGN.md
 
@@ -104,7 +129,7 @@ Describe UI structure, frontend boundaries, or mark it as pending if the project
 Explain:
 
 - why plans are first-class artifacts
-- naming guidance
+- date-and-request-prefixed directory guidance
 - where active and completed plans live
 - how verify and reflection files relate to plans
 
@@ -148,22 +173,24 @@ Track which important documents exist, which are partial, and which need future 
 
 Explain the lifecycle of plans:
 
-- plans begin in `active/`
-- verification artifacts stay alongside active plans
-- reflections and finalized work move into `completed/`
+- plans begin in `active/<date>-<req-no>-<slug>/plan.md`
+- verification artifacts stay alongside active plans in the same plan directory
+- reflections close the work by moving the date-and-request-prefixed directory into `completed/` and adding `reflection.md`
 
 ### docs/exec-plans/active/
 
-Store active plan files here, using names like:
+Store active plan directories here, using names like:
 
-- `YYYY-MM-DD-feature-name.md`
-- `YYYY-MM-DD-feature-name-verify.md`
+- `2026-03-25-001-feature-name/plan.md`
+- `2026-03-25-001-feature-name/verify.md`
 
 ### docs/exec-plans/completed/
 
-Store reflection and archived plan artifacts here, using names like:
+Store completed plan directories here, using names like:
 
-- `YYYY-MM-DD-feature-name-reflection.md`
+- `2026-03-25-001-feature-name/plan.md`
+- `2026-03-25-001-feature-name/verify.md`
+- `2026-03-25-001-feature-name/reflection.md`
 
 ### docs/exec-plans/tech-debt-tracker.md
 
@@ -203,6 +230,14 @@ Explain what reference docs exist and when to read them.
 
 Summarize stack conventions, important third-party notes, and implementation constraints.
 
+### docs/references/arch-rules.json
+
+Define a machine-readable architecture boundary model and dependency constraints that can be enforced by `scripts/harness_lint.py`.
+
+### docs/references/code-style-rules.json
+
+Define a machine-readable style policy for banned patterns, file-size guidance, and stack-native tool recommendations.
+
 ## generated rules
 
 ### docs/generated/index.md
@@ -216,3 +251,14 @@ Reserve this area for generated documentation and note that files here may be ma
 - Mark unknowns clearly instead of inventing details.
 - Use links between docs whenever appropriate.
 - Make each file useful enough to guide future work, but not bloated.
+
+## Stack-specific style templates
+
+Depending on the detected project stack, install matching starter configs from `templates/repository-style/stacks/`:
+
+- Node or TypeScript: `.prettierrc.json`, `eslint.config.mjs`
+- Python: `ruff.toml`
+- Go: `.golangci.yml`
+- Rust: `rustfmt.toml`, `clippy.toml`
+- JVM: `STYLE-SETUP.md` guidance
+- .NET: `STYLE-SETUP.md` guidance
