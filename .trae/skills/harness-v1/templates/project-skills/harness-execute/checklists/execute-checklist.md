@@ -1,5 +1,8 @@
 - Read the active plan before editing anything.
+- Read the local execute checklist and rules before implementing.
 - Keep implementation aligned with documented boundaries.
+- Preserve planned technical decisions, stable contracts, and extension points unless the plan changes explicitly.
 - Update impacted docs when repository truth changes.
 - Record meaningful deviations inside the plan.
+- Record execution status and verification evidence inside the active plan.
 - Prepare the work for an independent verify pass.

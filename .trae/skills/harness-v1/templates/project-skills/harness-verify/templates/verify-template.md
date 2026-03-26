@@ -1,7 +1,9 @@
 # Verify Report: <title>
 
 ## Verification Scope
+## Exit Criteria Coverage
 ## Checks Performed
+## Evidence Reviewed
 ## Results Summary
 ## Code Simplification Check
 ## Passes

@@ -1,7 +1,12 @@
 - Read `AGENTS.md` before planning.
 - Read `docs/index.md` and relevant source-of-truth docs.
+- Read the local plan checklist, rules, and template before drafting.
 - Define goal and non-goals explicitly.
 - Identify affected areas and architecture touchpoints.
+- Record meaningful technical decisions and rejected alternatives.
+- Define stable contracts, extension points, and change constraints.
 - Include a concrete verification strategy.
+- Include an evidence matrix that maps exit criteria to proof.
 - Include required documentation updates.
 - State risks, unknowns, and exit criteria.
+- Leave explicit sections for execution status, deviations, evidence produced, and contract impact.

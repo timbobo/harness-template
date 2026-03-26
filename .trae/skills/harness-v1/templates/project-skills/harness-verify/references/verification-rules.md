@@ -2,6 +2,8 @@
 
 - Verification is independent from implementation.
 - Exit criteria from the plan are the primary contract.
+- Technical decisions, stable contracts, and extension points from the plan are part of that contract.
+- Verification should map each exit criterion to concrete evidence or a clear failure.
 - Simplification during verification must preserve exact behavior.
 - Keep simplification scoped to recently modified or verification-relevant code.
 - Prefer explicit clarity and maintainability over clever rewrites.

@@ -1,5 +1,8 @@
 - Read the active plan and its exit criteria.
+- Read the local verify checklist and rules before verifying.
+- Check planned technical decisions, stable contracts, and extension points in addition to exit criteria.
 - Check implementation evidence instead of trusting claims.
+- Map each exit criterion to evidence, a pass, or a failure.
 - Run a focused simplification pass on recently modified code without changing behavior.
 - Check build, tests, or equivalent verification signals.
 - Re-check relevant verification signals after any simplification changes.
