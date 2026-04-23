@@ -9,6 +9,9 @@
 ## Passes
 ## Failures
 ## Documentation Sync Check
+## Lessons Worth Keeping
+## Debt Or Gaps Opened
+## Follow-up Actions
 ## Residual Risks
 ## Final Verdict
 ## Recommended Next Action

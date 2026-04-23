@@ -14,7 +14,6 @@
   "naming": {
     "plan_pattern": "^\\d{4}-\\d{2}-\\d{2}-[a-z0-9-]+\\.md$",
     "verify_pattern": "^\\d{4}-\\d{2}-\\d{2}-[a-z0-9-]+-verify\\.md$",
-    "reflection_pattern": "^\\d{4}-\\d{2}-\\d{2}-[a-z0-9-]+-reflection\\.md$",
     "test_suffixes": ["test", "spec"]
   },
   "banned_patterns": [

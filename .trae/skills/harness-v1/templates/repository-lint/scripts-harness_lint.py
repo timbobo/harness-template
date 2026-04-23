@@ -144,7 +144,7 @@ def lint_agents_md_size(repo_root: Path, max_lines: int) -> list[Issue]:
 
 PLAN_DIR_RE = re.compile(r"^\d{4}-\d{2}-\d{2}-\d{3}-[a-z0-9][a-z0-9-]*$")
 ACTIVE_PLAN_FILES = {"plan.md", "verify.md"}
-COMPLETED_PLAN_FILES = {"plan.md", "verify.md", "reflection.md"}
+COMPLETED_PLAN_FILES = {"plan.md", "verify.md"}
 
 
 def lint_plan_bucket(
@@ -245,7 +245,7 @@ def lint_plan_naming(repo_root: Path) -> list[Issue]:
             completed,
             "completed",
             COMPLETED_PLAN_FILES,
-            {"plan.md", "reflection.md"},
+            {"plan.md", "verify.md"},
         )
     )
     return issues

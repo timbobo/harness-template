@@ -1,13 +1,12 @@
----
 name: harness-v1
-description: Initialize a new repository with a docs-first harness engineering foundation for agent-first development. Use this whenever the user wants to start a new project with a short AGENTS.md, structured docs/, execution plans under docs/exec-plans, and project-specific harness-plan, harness-execute, harness-verify, and harness-reflection skills. Also use it when the user asks for harness setup, agent-first repository scaffolding, project initialization standards, or a Codex-style docs-first engineering structure.
+description: Initialize a new repository with a docs-first harness engineering foundation for agent-first development. Use this whenever the user wants to start a new project with a short AGENTS.md, structured docs/, execution plans under docs/exec-plans, and project-specific harness-plan, harness-execute, and harness-verify skills. Also use it when the user asks for harness setup, agent-first repository scaffolding, project initialization standards, or a Codex-style docs-first engineering structure.
 ---
 
 # Harness V1
 
 Install a docs-first harness foundation for a new or nearly empty project repository.
 
-The repository itself is the record system. Keep `AGENTS.md` short and navigational. Put durable knowledge, plans, specs, and reflections in `docs/`.
+The repository itself is the record system. Keep `AGENTS.md` short and navigational. Put durable knowledge, plans, specs, verification records, and follow-up notes in `docs/`.
 
 ## What this skill creates
 
@@ -21,7 +20,6 @@ Create these repository assets:
 - `.trae/skills/harness-plan/`
 - `.trae/skills/harness-execute/`
 - `.trae/skills/harness-verify/`
-- `.trae/skills/harness-reflection/`
 
 Use [scaffold-spec.md](./references/scaffold-spec.md) as the source of truth for the target directory tree, required files, and starter content expectations.
 
@@ -40,7 +38,7 @@ Use the starter files in `templates/repository-style/` as the default base for:
 - `.editorconfig`
 - stack-specific formatter and style-linter config files that match the detected project stack
 
-Use the template files in `templates/project-skills/` to create the four project-local harness skills, replacing placeholders with project-specific details.
+Use the template files in `templates/project-skills/` to create the three project-local harness skills, replacing placeholders with project-specific details.
 
 ## When to use this skill
 
@@ -49,7 +47,7 @@ Use this skill when:
 - the user is starting a new repository
 - the user wants a docs-first, agent-first engineering foundation
 - the user mentions harness engineering, AGENTS.md, structured docs, execution plans, or repository standards
-- the user wants reusable local skills for planning, execution, verification, and reflection
+- the user wants reusable local skills for planning, execution, verification, and closing out completed work
 
 Do not use this skill for large retrofits of mature repositories unless the user explicitly wants a partial adoption. This skill is optimized for new or nearly empty projects.
 
@@ -112,7 +110,6 @@ Create these directories:
 - `.trae/skills/harness-plan/`
 - `.trae/skills/harness-execute/`
 - `.trae/skills/harness-verify/`
-- `.trae/skills/harness-reflection/`
 
 Use the corresponding files under `templates/project-skills/` as the base. Replace placeholders such as:
 
@@ -121,7 +118,7 @@ Use the corresponding files under `templates/project-skills/` as the base. Repla
 - `{{PROJECT_TYPE}}`
 - `{{STACK_SUMMARY}}`
 
-Make the descriptions specific enough that the local skills trigger when the user asks to plan work, execute a plan, verify completion, or reflect after completion.
+Make the descriptions specific enough that the local skills trigger when the user asks to plan work, execute a plan, or verify and close out completed work.
 
 ### 5. Finalize the initial knowledge map
 
@@ -129,7 +126,7 @@ Ensure:
 
 - `AGENTS.md` points into `docs/index.md` and `ARCHITECTURE.md`
 - `docs/index.md` points to the major knowledge domains
-- `docs/exec-plans/index.md` explains the `<date>-<req-no>-<slug>/plan.md` → `verify.md` → `reflection.md` lifecycle
+- `docs/exec-plans/index.md` explains the `<date>-<req-no>-<slug>/plan.md` → `verify.md` → `completed/` lifecycle
 - `docs/PLANS.md` describes date-and-request-prefixed directory naming and archive movement
 
 ## Output expectations
@@ -148,7 +145,7 @@ The installation is only complete if:
 - `docs/` exists and contains the required index structure
 - `docs/exec-plans/active/` and `docs/exec-plans/completed/` exist
 - exec-plan work is organized by date-and-request-prefixed directories instead of flat files
-- the four project-local harness skills exist
+- the three project-local harness skills exist
 - the child skill templates reference `docs/` as the record system
 
 ## Reference files
@@ -157,4 +154,3 @@ The installation is only complete if:
 - `templates/project-skills/harness-plan/SKILL.md`
 - `templates/project-skills/harness-execute/SKILL.md`
 - `templates/project-skills/harness-verify/SKILL.md`
-- `templates/project-skills/harness-reflection/SKILL.md`

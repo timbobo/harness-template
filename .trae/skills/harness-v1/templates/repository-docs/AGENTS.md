@@ -18,8 +18,7 @@
 ## Default Workflow
 - Use `harness-plan` before substantial work.
 - Use `harness-execute` to implement an active plan.
-- Use `harness-verify` to validate completion.
-- Use `harness-reflection` to feed lessons back into the repository.
+- Use `harness-verify` to validate completion, capture lessons, and close verified work.
 
 ## Read Next
 - `docs/index.md`

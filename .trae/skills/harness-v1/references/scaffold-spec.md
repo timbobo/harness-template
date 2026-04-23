@@ -49,8 +49,7 @@ This file defines the repository layout that `harness-v1` installs for a new pro
     └── skills/
         ├── harness-plan/
         ├── harness-execute/
-        ├── harness-verify/
-        └── harness-reflection/
+        └── harness-verify/
 ```
 
 ## Root file rules
@@ -131,7 +130,7 @@ Explain:
 - why plans are first-class artifacts
 - date-and-request-prefixed directory guidance
 - where active and completed plans live
-- how verify and reflection files relate to plans
+- how plan and verify artifacts move from active to completed
 
 ### docs/PRODUCT_SENSE.md
 
@@ -175,7 +174,8 @@ Explain the lifecycle of plans:
 
 - plans begin in `active/<date>-<req-no>-<slug>/plan.md`
 - verification artifacts stay alongside active plans in the same plan directory
-- reflections close the work by moving the date-and-request-prefixed directory into `completed/` and adding `reflection.md`
+- verified work moves the same date-and-request-prefixed directory into `completed/`
+- completed plan directories keep `plan.md` and the final `verify.md`, including lessons and follow-up actions
 
 ### docs/exec-plans/active/
 
@@ -190,7 +190,6 @@ Store completed plan directories here, using names like:
 
 - `2026-03-25-001-feature-name/plan.md`
 - `2026-03-25-001-feature-name/verify.md`
-- `2026-03-25-001-feature-name/reflection.md`
 
 ### docs/exec-plans/tech-debt-tracker.md
 

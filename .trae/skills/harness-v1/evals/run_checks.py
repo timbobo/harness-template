@@ -84,7 +84,6 @@ def materialize_sample_repo(repo_root: Path) -> None:
     write_text(repo_root / "docs/exec-plans/active/2026-03-25-001-demo-work/verify.md", "# Verify\n")
     write_text(repo_root / "docs/exec-plans/completed/2026-03-24-002-finished-work/plan.md", "# Plan\n")
     write_text(repo_root / "docs/exec-plans/completed/2026-03-24-002-finished-work/verify.md", "# Verify\n")
-    write_text(repo_root / "docs/exec-plans/completed/2026-03-24-002-finished-work/reflection.md", "# Reflection\n")
     write_text(repo_root / "docs/product-specs/project-brief.md", "# Project Brief\n")
     write_text(repo_root / "docs/references/stack-notes.md", "# Stack Notes\n")
     copy_template("templates/repository-lint/docs-references-arch-rules.json", repo_root, "docs/references/arch-rules.json")

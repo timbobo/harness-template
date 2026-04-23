@@ -8,4 +8,5 @@
 - Keep simplification scoped to recently modified or verification-relevant code.
 - Prefer explicit clarity and maintainability over clever rewrites.
 - Documentation sync is a required check, not a nice-to-have.
-- If work is incomplete, fail clearly and say what remains.
+- If work passes, capture reusable lessons, follow-up actions, and newly opened debt in `verify.md` before archiving the plan set to `completed/`.
+- If work is incomplete, fail clearly, say what remains, and keep the plan set in `active/`.

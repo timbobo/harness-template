@@ -7,4 +7,6 @@
 - Check build, tests, or equivalent verification signals.
 - Re-check relevant verification signals after any simplification changes.
 - Check documentation synchronization explicitly.
+- Capture reusable lessons, newly opened debt, and follow-up actions in `verify.md`.
+- If verification passes, move the plan directory's Markdown artifacts into `completed/`.
 - State final verdict and next action clearly.
