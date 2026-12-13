@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>贪吃蛇</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-phase="ready">
+  <main class="app">
+    <header class="hud">
+      <div class="score-box">分数 <span id="score">0</span></div>
+      <div class="score-box">最高分 <span id="highScore">0</span></div>
+      <button id="pauseBtn" type="button" disabled>暂停</button>
+    </header>
+
+    <div class="board-wrap">
+      <canvas id="board" width="480" height="480" aria-label="贪吃蛇游戏区域"></canvas>
+      <div id="overlay" class="overlay" hidden>
+        <p id="overlayTitle"></p>
+        <p id="overlayDetail"></p>
+        <button id="restartBtn" type="button" hidden>重新开始</button>
+      </div>
+    </div>
+
+    <p class="hint">↑ ↓ ← → / WASD 移动 · 空格 或 P 暂停/继续</p>
+  </main>
+  <script src="game.js" defer></script>
+</body>
+</html>
