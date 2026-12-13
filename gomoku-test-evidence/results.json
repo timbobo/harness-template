@@ -1,0 +1,116 @@
+{
+  "chrome": "Chrome/157.0.8103.38",
+  "testedAt": "2026-12-13T08:52:27.886Z",
+  "baseUrl": "http://127.0.0.1:8130/gomoku/index.html",
+  "fileUrl": "file:///workspace/harness-template-mz73fbzu/gomoku/index.html",
+  "total": 15,
+  "passed": 13,
+  "failed": 2,
+  "results": [
+    {
+      "id": "1",
+      "name": "页面加载（元素可见/无 console error/无外部请求）",
+      "pass": false,
+      "detail": "{\"canvas\":{\"left\":250.875,\"top\":64.828125,\"width\":522.234375,\"height\":522.234375,\"right\":773.109375,\"bottom\":587.0625},\"status\":\"当前行棋：黑方\",\"dataStatus\":\"playing\",\"restart\":\"重新开始\",\"consoleErrors\":[],\"pageErrors\":[\"network: Failed to load resource: the server responded with a status of 404 (File not found)\"],\"consoleWarnings\":[],\"requests\":[\"http://127.0.0.1:8130/gomoku/index.html\",\"http://127.0.0.1:8130/gomoku/style.css\",\"http://127.0.0.1:8130/gomoku/app.js\",\"http://127.0.0.1:8130/favicon.ico\"],\"externalRequests\":[]}",
+      "evidence": "01-initial-1024x768.png"
+    },
+    {
+      "id": "2",
+      "name": "初始状态（状态文本 / data-status / 棋盘无子）",
+      "pass": true,
+      "detail": "text=当前行棋：黑方; data-status=playing; blackStonePixels=0",
+      "evidence": "01-initial-1024x768.png"
+    },
+    {
+      "id": "13",
+      "name": "正常访问无 window.__gomokuTest",
+      "pass": true,
+      "detail": "typeof window.__gomokuTest = undefined",
+      "evidence": ""
+    },
+    {
+      "id": "14",
+      "name": "1024×768 布局（无横向溢出/棋盘完整）",
+      "pass": true,
+      "detail": "{\"viewport\":\"1024x768\",\"canvasRect\":{\"left\":250.875,\"top\":64.828125,\"width\":522.234375,\"height\":522.234375,\"right\":773.109375,\"bottom\":587.0625},\"scrollWidth\":1024,\"clientWidth\":1024}",
+      "evidence": "08-layout-corners-1024x768.png"
+    },
+    {
+      "id": "3",
+      "name": "黑白交替 6 手（真实点击）",
+      "pass": true,
+      "detail": "{\"colors\":[1,2,1,2,1,2],\"afterEach\":[{\"move\":[7,7],\"board\":1,\"current\":2,\"status\":\"playing\",\"text\":\"当前行棋：白方\",\"dataStatus\":\"playing\",\"moveCount\":1,\"lastMove\":{\"row\":7,\"col\":7}},{\"move\":[7,8],\"board\":2,\"current\":1,\"status\":\"playing\",\"text\":\"当前行棋：黑方\",\"dataStatus\":\"playing\",\"moveCount\":2,\"lastMove\":{\"row\":7,\"col\":8}},{\"move\":[8,8],\"board\":1,\"current\":2,\"status\":\"playing\",\"text\":\"当前行棋：白方\",\"dataStatus\":\"playing\",\"moveCount\":3,\"lastMove\":{\"row\":8,\"col\":8}},{\"move\":[6,6],\"board\":2,\"current\":1,\"status\":\"playing\",\"text\":\"当前行棋：黑方\",\"dataStatus\":\"playing\",\"moveCount\":4,\"lastMove\":{\"row\":6,\"col\":6}},{\"move\":[9,9],\"board\":1,\"current\":2,\"status\":\"playing\",\"text\":\"当前行棋：白方\",\"dataStatus\":\"playing\",\"moveCount\":5,\"lastMove\":{\"row\":9,\"col\":9}},{\"move\":[5,5],\"board\":2,\"current\":1,\"status\":\"playing\",\"text\":\"当前行棋：黑方\",\"dataStatus\":\"playing\",\"moveCount\":6,\"lastMove\":{\"row\":5,\"col\":5}}],\"colorSamples\":[{\"at\":[7,7],\"rgb\":[28,28,28,255]},{\"at\":[7,8],\"rgb\":[248,245,236,255]},{\"at\":[8,8],\"rgb\":[28,28,28,255]},{\"at\":[6,6],\"rgb\":[248,245,236,255]},{\"at\":[9,9],\"rgb\":[28,28,28,255]},{\"at\":[5,5],\"rgb\":[248,245,236,255]}],\"whiteMarkerCenterRgb\":[22,22,22,255]}",
+      "evidence": "02-midgame-lastmove-white.png"
+    },
+    {
+      "id": "4",
+      "name": "落子不可更改 + 重复点击已占点",
+      "pass": true,
+      "detail": "{\"before\":{\"moveCount\":7,\"current\":2,\"lastMove\":{\"row\":10,\"col\":10},\"status\":\"playing\"},\"after\":{\"moveCount\":7,\"current\":2,\"lastMove\":{\"row\":10,\"col\":10},\"status\":\"playing\"},\"blackStonePixelsAfterDuplicateClick\":2202}",
+      "evidence": "03-lastmove-black.png"
+    },
+    {
+      "id": "8",
+      "name": "最后一手标记（黑白子上均可见，仅最新一手）",
+      "pass": true,
+      "detail": "{\"whiteStoneCenterRgb\":[22,22,22,255],\"blackStoneCenterRgb\":[245,241,230,255],\"lastMove\":{\"row\":10,\"col\":10},\"note\":\"白子上标记应为深色 #161616，黑子上标记应为浅色 #f5f1e6；截图 02/03 对照\"}",
+      "evidence": "02-midgame-lastmove-white.png, 03-lastmove-black.png"
+    },
+    {
+      "id": "7",
+      "name": "获胜后点击空点被忽略",
+      "pass": true,
+      "detail": "{\"before\":{\"moveCount\":9,\"status\":\"black-win\",\"lastMove\":{\"row\":8,\"col\":8}},\"after\":{\"moveCount\":9,\"status\":\"black-win\",\"lastMove\":{\"row\":8,\"col\":8},\"clickedCell\":0},\"blackStonePixels\":2789}",
+      "evidence": "04-win-horizontal.png"
+    },
+    {
+      "id": "5",
+      "name": "四个方向五连判胜（真实点击棋谱）",
+      "pass": true,
+      "detail": "[{\"direction\":\"横\",\"moves\":9,\"status\":\"black-win\",\"text\":\"黑方获胜\",\"dataStatus\":\"black-win\",\"moveCount\":9,\"lastMove\":{\"row\":8,\"col\":8}},{\"direction\":\"竖\",\"moves\":10,\"status\":\"white-win\",\"text\":\"白方获胜\",\"dataStatus\":\"white-win\",\"moveCount\":10,\"lastMove\":{\"row\":8,\"col\":8}},{\"direction\":\"\\\\\",\"moves\":9,\"status\":\"black-win\",\"text\":\"黑方获胜\",\"dataStatus\":\"black-win\",\"moveCount\":9,\"lastMove\":{\"row\":9,\"col\":9}},{\"direction\":\"/\",\"moves\":10,\"status\":\"white-win\",\"text\":\"白方获胜\",\"dataStatus\":\"white-win\",\"moveCount\":10,\"lastMove\":{\"row\":5,\"col\":9}}]",
+      "evidence": "04-win-horizontal.png, 05-win-vertical.png, 06-win-diagonal-backslash.png, 07-win-diagonal-slash.png"
+    },
+    {
+      "id": "6",
+      "name": "四连不判胜；对方阻断后对局继续",
+      "pass": true,
+      "detail": "{\"afterFour\":{\"status\":\"playing\",\"moveCount\":7,\"text\":\"当前行棋：白方\"},\"afterBlock\":{\"status\":\"playing\",\"moveCount\":8,\"current\":1,\"text\":\"当前行棋：黑方\",\"blocker\":2}}",
+      "evidence": ""
+    },
+    {
+      "id": "9",
+      "name": "重新开始（胜局后 3 次连续重置；首子为黑）",
+      "pass": true,
+      "detail": "{\"preRestart\":{\"status\":\"black-win\",\"moveCount\":9},\"restartChecks\":[{\"attempt\":1,\"moveCount\":0,\"emptyCount\":225,\"lastMove\":null,\"status\":\"playing\",\"current\":1,\"text\":\"当前行棋：黑方\"},{\"attempt\":2,\"moveCount\":0,\"emptyCount\":225,\"lastMove\":null,\"status\":\"playing\",\"current\":1,\"text\":\"当前行棋：黑方\"},{\"attempt\":3,\"moveCount\":0,\"emptyCount\":225,\"lastMove\":null,\"status\":\"playing\",\"current\":1,\"text\":\"当前行棋：黑方\"}],\"firstMove\":{\"color\":1,\"moveCount\":1}}",
+      "evidence": ""
+    },
+    {
+      "id": "10",
+      "name": "和棋（fillDraw：225 手 / draw / 页面显示和棋 / 后续落子被拒）",
+      "pass": true,
+      "detail": "{\"fillDraw\":{\"moveCount\":225,\"status\":\"draw\"},\"statusInfo\":{\"text\":\"和棋\",\"dataStatus\":\"draw\"},\"placeAfterDraw\":{\"code\":\"finished\",\"status\":\"draw\",\"winner\":0,\"current\":2,\"moveCount\":225,\"lastMove\":null},\"stateAfter\":{\"moveCount\":225,\"status\":\"draw\"},\"blackStonePixels\":64570}",
+      "evidence": "09-draw.png"
+    },
+    {
+      "id": "11",
+      "name": "第 225 手成五判胜优先（按开发残局构造）",
+      "pass": false,
+      "detail": "{\"setup\":\"fillDraw 公式铺盘，置空(7,0)，(7,2)(7,4)=白，(7,5)=黑\",\"before\":{\"moveCount\":224,\"status\":\"playing\",\"current\":1},\"placeResult\":{\"code\":\"placed\",\"status\":\"draw\",\"winner\":0,\"current\":1,\"moveCount\":225,\"lastMove\":{\"row\":7,\"col\":0}},\"after\":{\"moveCount\":225,\"status\":\"draw\",\"winner\":0,\"lastMove\":{\"row\":7,\"col\":0}},\"row7\":[1,2,1,2,1,2,1,2,1,2,1,2,1,2,1],\"supplementaryValidFour\":{\"note\":\"补充对照：改动 (7,2)(7,4)=黑、(7,5)=白，使 (7,0) 落子后横线 0-4 成五（落子前盘面无五连）；用于区分“判胜优先级逻辑”与“测试棋谱错误”\",\"before\":{\"moveCount\":224,\"status\":\"playing\",\"current\":1},\"placeResult\":{\"code\":\"placed\",\"status\":\"black-win\",\"winner\":1,\"current\":1,\"moveCount\":225,\"lastMove\":{\"row\":7,\"col\":0}},\"after\":{\"moveCount\":225,\"status\":\"black-win\",\"winner\":1},\"preExistingFive\":null,\"postFive\":{\"r\":7,\"c\":0,\"dr\":0,\"dc\":1,\"p\":1},\"row7After\":[1,1,1,1,1,2,2,1]}}",
+      "evidence": ""
+    },
+    {
+      "id": "12",
+      "name": "file:// 直接打开可加载并落子",
+      "pass": true,
+      "detail": "{\"href\":\"file:///workspace/harness-template-mz73fbzu/gomoku/index.html\",\"initialText\":\"当前行棋：黑方\",\"afterTwoClicksText\":\"当前行棋：黑方\",\"blackStonePixels\":623,\"testApi\":\"undefined\"}",
+      "evidence": "10-file-url.png"
+    },
+    {
+      "id": "14b",
+      "name": "1024×768 边缘棋子不裁切（四角落子 + 截图）",
+      "pass": true,
+      "detail": "{\"state\":{\"board\":[1,1,0,0,0,0,0,0,0,0,0,0,0,0,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,1,0,0,0,0,0,0,0,0,0,0,0,0,2,2],\"current\":1,\"status\":\"playing\",\"winner\":0,\"moveCount\":8,\"lastMove\":{\"row\":13,\"col\":14}},\"rect\":{\"left\":250.875,\"top\":64.828125,\"right\":773.109375,\"bottom\":587.0625,\"width\":522.234375,\"height\":522.234375},\"scrollWidth\":1024,\"clientWidth\":1024,\"stones\":[1,2,1,2]}",
+      "evidence": "08-layout-corners-1024x768.png"
+    }
+  ]
+}
