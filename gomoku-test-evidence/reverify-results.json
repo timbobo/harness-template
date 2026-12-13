@@ -1,0 +1,58 @@
+{
+  "chrome": "Chrome/157.0.8103.38",
+  "testedAt": "2026-12-13T08:56:26.444Z",
+  "total": 7,
+  "passed": 7,
+  "failed": 0,
+  "results": [
+    {
+      "id": "1-http",
+      "name": "HTTP 加载：无 favicon 请求/无 404/无 console error/仅 3 个本地资源",
+      "pass": true,
+      "detail": "{\"requests\":[\"http://127.0.0.1:8130/gomoku/index.html\",\"http://127.0.0.1:8130/gomoku/style.css\",\"http://127.0.0.1:8130/gomoku/app.js\"],\"faviconRequests\":[],\"status404\":[],\"consoleErrors\":[],\"pageErrors\":[],\"networkFailures\":[],\"elements\":{\"status\":\"当前行棋：黑方\",\"dataStatus\":\"playing\",\"restart\":\"重新开始\",\"canvas\":{\"left\":250.875,\"top\":64.828125,\"right\":773.109375,\"bottom\":587.0625,\"width\":522.234375,\"height\":522.234375}},\"scrollWidth\":1024,\"clientWidth\":1024,\"testApi\":\"undefined\"}",
+      "evidence": "01-initial-1024x768.png"
+    },
+    {
+      "id": "1-file",
+      "name": "file:// 加载：无 favicon 请求/无 404/无 console error/仅 3 个本地资源",
+      "pass": true,
+      "detail": "{\"requests\":[\"file:///workspace/harness-template-mz73fbzu/gomoku/index.html\",\"file:///workspace/harness-template-mz73fbzu/gomoku/style.css\",\"file:///workspace/harness-template-mz73fbzu/gomoku/app.js\"],\"faviconRequests\":[],\"status404\":[],\"consoleErrors\":[],\"pageErrors\":[],\"networkFailures\":[],\"beforeClickStatus\":{\"text\":\"当前行棋：黑方\",\"dataStatus\":\"playing\"},\"afterClickStatus\":{\"text\":\"当前行棋：白方\",\"dataStatus\":\"playing\"},\"blackStonePixels\":481}",
+      "evidence": "10-file-url.png"
+    },
+    {
+      "id": "11-valid",
+      "name": "第 225 手成五判胜优先（有效残局：横向 0-4 成五）",
+      "pass": true,
+      "detail": "{\"preFive\":null,\"before\":{\"moveCount\":224,\"status\":\"playing\",\"current\":1},\"place\":{\"code\":\"placed\",\"status\":\"black-win\",\"winner\":1,\"current\":1,\"moveCount\":225,\"lastMove\":{\"row\":7,\"col\":0}},\"after\":{\"moveCount\":225,\"status\":\"black-win\",\"winner\":1,\"lastMove\":{\"row\":7,\"col\":0}},\"ui\":{\"text\":\"黑方获胜\",\"dataStatus\":\"black-win\"},\"row7\":[1,1,1,1,1,2,2]}",
+      "evidence": "11-move225-valid-win.png"
+    },
+    {
+      "id": "11b-precedence",
+      "name": "“先胜后和”判定顺序说明（无五连时第 225 手判和）",
+      "pass": true,
+      "detail": "{\"note\":\"app.js 中 placeStone 先执行 checkWin，命中则 black-win/white-win；否则才在 moveCount===225 时判 draw。有效残局得 black-win，无五连残局得 draw，两者共同证明先胜后和。\",\"originalVector\":{\"before\":{\"moveCount\":224,\"status\":\"playing\"},\"place\":{\"code\":\"placed\",\"status\":\"draw\",\"winner\":0,\"current\":1,\"moveCount\":225,\"lastMove\":{\"row\":7,\"col\":0}},\"after\":{\"moveCount\":225,\"status\":\"draw\",\"winner\":0}}}",
+      "evidence": ""
+    },
+    {
+      "id": "R1",
+      "name": "回归：真实点击横向五连",
+      "pass": true,
+      "detail": "{\"status\":\"black-win\",\"moveCount\":9,\"lastMove\":{\"row\":8,\"col\":8},\"ui\":{\"text\":\"黑方获胜\",\"dataStatus\":\"black-win\"}}",
+      "evidence": "12-regression-horizontal-win.png"
+    },
+    {
+      "id": "R2",
+      "name": "回归：胜局后重开（225 空点/无标记/黑先）",
+      "pass": true,
+      "detail": "{\"reset\":{\"moveCount\":0,\"emptyCount\":225,\"lastMove\":null,\"status\":\"playing\",\"current\":1,\"ui\":{\"text\":\"当前行棋：黑方\",\"dataStatus\":\"playing\"}},\"firstMove\":{\"moveCount\":1,\"color\":1}}",
+      "evidence": "13-regression-restart-first-black.png"
+    },
+    {
+      "id": "S1",
+      "name": "更新 01 初始截图并对比界面",
+      "pass": true,
+      "detail": "{\"oldSha256\":\"378fdd48bf421756cf684f7ef29d2144e197cfacc895cd2f790524fc2c8bcec0\",\"newSha256\":\"378fdd48bf421756cf684f7ef29d2144e197cfacc895cd2f790524fc2c8bcec0\",\"pixelIdentical\":true,\"note\":\"界面像素完全一致，favicon 声明不可见；已用新截图覆盖\"}",
+      "evidence": "01-initial-1024x768.png"
+    }
+  ]
+}
